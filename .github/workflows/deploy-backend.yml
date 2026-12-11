@@ -26,9 +26,16 @@ jobs:
       - name: Setup Terraform
         uses: hashicorp/setup-terraform@v3
 
-      - name: Terraform Init & Plan
+      - name: Terraform Init & Import Existing Resources
         run: |
           terraform init
+          SG_BACK=$(aws ec2 describe-security-groups --filters "Name=group-name,Values=hireloop-backend-sg" --query "SecurityGroups[0].GroupId" --output text 2>/dev/null || true)
+          if [ -n "$SG_BACK" ] && [ "$SG_BACK" != "None" ]; then terraform import aws_security_group.hireloop_backend_sg "$SG_BACK" || true; fi
+          SG_DB=$(aws ec2 describe-security-groups --filters "Name=group-name,Values=hireloop-db-sg" --query "SecurityGroups[0].GroupId" --output text 2>/dev/null || true)
+          if [ -n "$SG_DB" ] && [ "$SG_DB" != "None" ]; then terraform import aws_security_group.hireloop_db_sg "$SG_DB" || true; fi
+          terraform import aws_db_subnet_group.hireloop_db_subnets hireloop-db-subnet-group 2>/dev/null || true
+          terraform import aws_db_instance.hireloop_db hireloop-db 2>/dev/null || true
+          terraform import 'aws_key_pair.hireloop_key[0]' hireloop-key 2>/dev/null || true
           terraform plan -no-color
 
       - name: Terraform Apply (on merge to main)
