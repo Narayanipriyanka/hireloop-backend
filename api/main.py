@@ -143,7 +143,7 @@ def assistant_chat(
                 approval_ref = "hr_chat_approved"
                 raw_results = pending.get("task_results")
                 if isinstance(raw_results, dict):
-                    from schemas.operations import TaskExecutionResult
+                    from schemas.planner_schema import TaskExecutionResult
                     existing_results = {
                         k: (v if isinstance(v, TaskExecutionResult) else TaskExecutionResult(**v))
                         for k, v in raw_results.items()
@@ -205,9 +205,16 @@ def assistant_chat_stream(payload: Dict[str, Any]):
                 pending = db.pop_pending_approval(user_email)
                 if pending:
                     effective_prompt = pending["user_question"]
-                    existing_results = pending.get("task_results")
                     approved_operation_id = pending.get("operation_id")
                     approval_ref = "hr_chat_approved"
+                    raw_results = pending.get("task_results")
+                    if isinstance(raw_results, dict):
+                        from schemas.planner_schema import TaskExecutionResult
+                        existing_results = {
+                            k: (v if isinstance(v, TaskExecutionResult) else TaskExecutionResult(**v))
+                            for k, v in raw_results.items()
+                            if isinstance(v, (dict, TaskExecutionResult))
+                        }
 
             yield f"data: {_json.dumps({'type': 'status', 'message': '🧠 Planning operation...'})}\n\n"
             yield f"data: {_json.dumps({'type': 'status', 'message': '⚙️ Executing tools & agents...'})}\n\n"
