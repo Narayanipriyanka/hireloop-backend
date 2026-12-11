@@ -1,0 +1,18 @@
+Charlie Davis
+Email: charlie.davis@fictionalmail.com
+Location: Chicago, IL
+
+Professional Summary:
+Creative UI/UX and Frontend Developer specializing in React, Next.js, and modern CSS styling.
+
+Technical Skills:
+JavaScript, TypeScript, React.js, Next.js, HTML5, CSS3, Tailwind CSS, Figma
+
+Work Experience:
+Frontend Developer | PixelCraft Studios (2020 - Present)
+- Designed responsive user interfaces in React and Next.js.
+- Converted Figma mockups into accessible web components.
+- Integrated GraphQL APIs into client web applications.
+
+Education:
+B.A. in Graphic Design & Interactive Media | Midwest Arts Institute (2020)

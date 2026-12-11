@@ -1,0 +1,19 @@
+Position: Senior Backend Platform Engineer
+Department: Core Infrastructure Engineering
+Experience Level: Senior (4+ years)
+
+Job Overview:
+We are seeking a Senior Backend Platform Engineer to design, build, and maintain high-throughput distributed microservices and vector search pipelines.
+
+Mandatory Technical Requirements:
+- Python: 4+ years of professional experience building scalable backend microservices with FastAPI or Flask.
+- Vector Databases: Hands-on experience with vector search, embeddings, and ChromaDB or similar retrieval stores.
+- Database Design: Strong knowledge of PostgreSQL or SQL schema design and query optimization.
+
+Optional / Preferred Requirements:
+- Docker: Containerization and container deployment experience.
+
+Key Responsibilities:
+- Design and deploy resilient RESTful APIs handling high query volume.
+- Implement RAG retrieval workflows and vector indexing.
+- Collaborate with frontend teams to define robust data contracts.
